@@ -4,7 +4,7 @@
 
 How I check the architecture of a system: my checklist and one real example, before and after.
 
-I am a full-stack developer (.NET + React). I build and maintain business systems for two small Ukrainian companies. This repository shows how I look for weak spots in such a system, what I fix first and how I make sure a fix does not quietly break later. Documents only: no client code and no private data.
+I am a full-stack developer (.NET + React). I build and maintain business systems for two small Ukrainian companies. Here I show how I look for weak spots in such a system, what I fix first and how I make sure a fix does not break again later. Documents only: no client code and no private data.
 
 ## The example in short
 
@@ -20,7 +20,7 @@ I am a full-stack developer (.NET + React). I build and maintain business system
 | A retried request with changed data silently got the old result | The API now answers with a clear conflict error | No duplicate or wrong orders and payments from retries |
 | No numbers for speed or reliability | Wrote target values and measured one month of production | 95 % of reads answered within 0.1 s, server errors on 0.01 % of requests |
 
-**Not done yet:** alerts cover only part of the targets, and the platform does not use the readiness check yet.
+**Not done yet:** alerts cover only part of the targets, and the hosting does not yet check that the app is ready before sending it traffic.
 
 The full example, with the "before" and "after" for each point: [case-study.md](case-study.md).
 

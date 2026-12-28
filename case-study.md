@@ -15,8 +15,8 @@ In November 2026 I checked the architecture of this system with my [checklist](c
 
 | Before | What I did | After |
 | --- | --- | --- |
-| Modules called each other's internals directly | Each module got a public contract project. Other modules may use only that | All 12 modules talk only through their contracts |
-| Some modules depended on each other in both directions | Removed the cycles: when one module needs another, it declares what it needs, and the other module provides it | No cycles between modules |
+| Modules called each other's internals directly | Each module got a public contract. Other modules may use only that | All 12 modules talk only through their contracts |
+| Some modules depended on each other in both directions | Made dependencies go one way: when one module needs another, it declares what it needs, and the other module provides it | Dependencies go one way |
 | Architecture tests covered part of the modules and missed key rules | Added tests for module isolation, layers, folder size and cycles | A change that breaks a rule does not merge |
 | The API contract was written by hand | The contract is generated from the code. The admin and the site use a client built from it | A backend change that breaks the frontend shows up as a build error |
 | Deploy waited for a manual step | Every merge to the main branch deploys by itself | No manual step |
@@ -39,7 +39,7 @@ Measured from production logs, 30 October – 19 November 2026.
 ## Still open
 
 - **Alerts** exist only for part of the targets, starting with failed background messages.
-- **Readiness check:** the endpoint exists, but the platform does not use it yet.
+- **Readiness check:** the app can report whether it is ready, but the hosting does not use this yet.
 - **Next steps:** an uptime check, a smoke test after each deploy and frontend error tracking.
 
 ## What it gave the business
