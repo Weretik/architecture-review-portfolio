@@ -4,7 +4,7 @@
 
 How I check the architecture of a system: my checklist and one real example, before and after.
 
-I am a full-stack developer (.NET + React). I build and maintain business systems for two small Ukrainian companies. Here I show how I look for weak spots in such a system, what I fix first and how I make sure a fix does not break again later. Documents only: no client code and no private data.
+I am a full-stack developer (.NET + React). I build and maintain business systems for two Ukrainian companies. Here I show how I look for weak spots in such a system, what I fix first and how I make sure a fix does not break again later. Documents only: no client code and no private data.
 
 ## The example in short
 
