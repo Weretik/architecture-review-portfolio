@@ -8,15 +8,17 @@ I am a full-stack developer (.NET + React). I build and maintain business system
 
 ## The example in short
 
-**The system:** the ERP and public website of Brevi, a workwear manufacturer. .NET 10 modular monolith, PostgreSQL, a React admin and a Next.js site, hosted on Google Cloud Run. A small team uses it every day.
+**The system:** the ERP and public website of Brevi, a workwear manufacturer. A small team uses it every day. The owner's estimates of what it gives the business: a commercial offer takes 5–10 minutes instead of half a day, and the same two managers handle about 20 % more orders.
+
+**Stack:** .NET 10 modular monolith, PostgreSQL, a React admin and a Next.js site, hosted on Google Cloud Run.
 
 | What I found | What I changed | Result |
 | --- | --- | --- |
-| Modules used each other's internals directly | Each module got a public contract, and other modules use only that | 12 of 12 modules separated |
-| Architecture rules were written down but not checked | The main rules became tests that fail the build | 30 architecture test files in CI |
-| Deploy needed a manual step | Every merge to the main branch deploys by itself | No manual step |
-| A retried request with changed data silently got the old result | The API now answers with a clear conflict error | Fewer double or wrong records |
-| No numbers for speed or reliability | Wrote target values and measured one month of production | Reads: 95 % answered within 89 ms. Server errors: 0.01 % of requests |
+| Modules used each other's internals directly | Each module got a public contract, and other modules use only that | A change in one part of the system no longer breaks another |
+| Architecture rules were written down but not checked | The main rules became tests that fail the build | A change that breaks a rule cannot be merged |
+| Deploy needed a manual step | Every merge to the main branch deploys by itself | A fix goes live right after it is merged |
+| A retried request with changed data silently got the old result | The API now answers with a clear conflict error | No duplicate or wrong orders and payments from retries |
+| No numbers for speed or reliability | Wrote target values and measured one month of production | 95 % of reads answered within 0.1 s, server errors on 0.01 % of requests |
 
 **Not done yet:** alerts cover only part of the targets, and the platform does not use the readiness check yet.
 
@@ -38,8 +40,6 @@ I use AI coding tools in my work. The checklist and the automatic checks in CI a
 | [Checklist](checklist.md) | The questions I go through, from module boundaries and data to frontend and AI features |
 | [Dependency rules](docs/dependency-rules.md) | What may depend on what, and which automatic check enforces each rule |
 | [Architecture documents](docs/README.md) | C4 diagrams, module map, 5 decision records (ADRs) and a runbook for server errors |
-
-**Stack:** .NET 10, ASP.NET Core, EF Core, PostgreSQL, Google Cloud Run, React, Next.js, Nx, OpenAPI.
 
 ## Author
 

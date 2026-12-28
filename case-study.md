@@ -15,9 +15,9 @@ In November 2026 I checked the architecture of this system with my [checklist](c
 
 | Before | What I did | After |
 | --- | --- | --- |
-| Modules called each other's internals directly, wired together by 54 adapters in the host | Each module got a public contract project. Other modules may use only that | All 12 modules talk only through their contracts |
+| Modules called each other's internals directly | Each module got a public contract project. Other modules may use only that | All 12 modules talk only through their contracts |
 | Some modules depended on each other in both directions | Removed the cycles: when one module needs another, it declares what it needs, and the other module provides it | No cycles between modules |
-| Architecture tests covered part of the modules and missed key rules | Added tests for module isolation, layers, folder size and cycles | 30 architecture test files. A change that breaks a rule does not merge |
+| Architecture tests covered part of the modules and missed key rules | Added tests for module isolation, layers, folder size and cycles | A change that breaks a rule does not merge |
 | The API contract was written by hand | The contract is generated from the code. The admin and the site use a client built from it | A backend change that breaks the frontend shows up as a build error |
 | Deploy waited for a manual step | Every merge to the main branch deploys by itself | No manual step |
 | A retried request with changed data silently got the result of the first one | The API answers with a conflict error, and the admin form makes a new request key when its data changes | No wrong records from retries |
@@ -43,6 +43,8 @@ Measured from production logs, 30 October – 19 November 2026.
 - **Next steps:** an uptime check, a smoke test after each deploy and frontend error tracking.
 
 ## What it gave the business
+
+The system itself, by the owner's estimates: a commercial offer takes 5–10 minutes instead of half a day, and the same two managers handle about 20 % more orders. The review made it safer to keep changing:
 
 - **Safer changes.** The main architecture rules are checked by tests on every pull request, not kept in someone's memory.
 - **Faster delivery.** A merged change goes live without a manual step.
