@@ -43,7 +43,7 @@ I use AI coding tools in my work. The checklist and the automatic checks in CI a
 
 ## Author
 
-[Vitaliy Tsiupin](https://www.linkedin.com/in/vitaliythupin/), full-stack .NET + React developer.
+[Vitaliy Tsiupin](https://www.linkedin.com/in/vitaliy-tsiupin/), full-stack .NET + React developer.
 
 ## License
 
